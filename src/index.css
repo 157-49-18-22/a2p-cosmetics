@@ -1,30 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
 
 :root {
-  --primary: #c89666; /* Muted Gold */
-  --primary-light: #e6be98;
-  --secondary: #2d2424; /* Deep Charcoal/Brown */
-  --accent: #fdf5f0; /* Soft Pearl/Cream */
-  --text-main: #1d1d1f;
-  --text-muted: #6e6e73;
-  --bg-gradient: radial-gradient(circle at top right, #fff5f0 0%, #f7ebe1 100%);
-  --glass-bg: rgba(255, 255, 255, 0.6);
+  --primary: #c1926c; /* Soft Bronze */
+  --primary-light: #e4c1a5;
+  --secondary: #211c1c; /* Midnight Brown */
+  --accent: #fdfaf7; /* Silk/Pearl White */
+  --text-main: #2b2b2b;
+  --text-muted: #7a7a7a;
+  --bg-gradient: radial-gradient(circle at 0% 0%, #ffffff 0%, #f7ebe1 100%);
+  --glass-bg: rgba(255, 255, 255, 0.4);
   --glass-border: rgba(255, 255, 255, 0.4);
   --font-serif: 'Playfair Display', serif;
   --font-sans: 'Outfit', sans-serif;
   --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-  --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-lg: 0 40px 60px -20px rgba(184, 134, 84, 0.15);
+  --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --text-main: #f5f5f7;
     --text-muted: #a1a1a6;
-    --bg-gradient: radial-gradient(circle at top right, #1a1616 0%, #0d0c0c 100%);
-    --glass-bg: rgba(30, 26, 26, 0.6);
-    --glass-border: rgba(255, 255, 255, 0.05);
-    --accent: #1a1616;
+    --bg-gradient: radial-gradient(circle at top left, #1c1816 0%, #0a0a0a 100%);
+    --glass-bg: rgba(30, 26, 26, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.03);
+    --accent: #111111;
   }
 }
 
@@ -34,6 +34,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-sans);
   background: var(--bg-gradient);
@@ -41,5 +45,17 @@ body {
   color: var(--text-main);
   min-height: 100vh;
   overflow-x: hidden;
-  line-height: 1.5;
+  line-height: 1.6;
+}
+
+/* Custom Selection Color */
+::selection {
+  background: var(--primary-light);
+  color: var(--secondary);
+}
+
+/* Shimmer Animation */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
 }
