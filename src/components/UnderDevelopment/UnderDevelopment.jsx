@@ -8,7 +8,9 @@ import {
   ChevronRight,
   Send,
   MessageCircle,
-  LucideCheckCircle
+  LucideCheckCircle,
+  Menu,
+  X
 } from 'lucide-react';
 import './UnderDevelopment.css';
 
@@ -34,6 +36,7 @@ const UnderDevelopment = () => {
   const [scrolled, setScrolled] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
   const [collectedEmails, setCollectedEmails] = useState([]);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const heroRef = useRef(null);
   const aboutRef = useRef(null);
@@ -66,6 +69,17 @@ const UnderDevelopment = () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
+
+  useEffect(() => {
+    if (isMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isMenuOpen]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -128,7 +142,7 @@ const UnderDevelopment = () => {
         <div className="silk-gradient gold"></div>
       </div>
 
-      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <nav className={`navbar ${scrolled ? 'scrolled' : ''} ${isMenuOpen ? 'menu-open' : ''}`}>
         <div className="nav-container">
           <div className="nav-logo-group">
             <img src="/A2P final logo.png" alt="A2P" className="logo-main-nav" />
@@ -144,7 +158,33 @@ const UnderDevelopment = () => {
               <a href="#ingredients"><span>Science</span></a>
               <a href="#" className="nav-special-link"><span>Collection</span></a>
             </div>
-            <button className="nav-cta-circle" onClick={() => document.querySelector('.luxury-form')?.scrollIntoView({ behavior: 'smooth' })}>The Inner Circle</button>
+            <button className="nav-cta-circle desktop-only" onClick={() => document.querySelector('.luxury-form')?.scrollIntoView({ behavior: 'smooth' })}>The Inner Circle</button>
+            <button className="hamburger-btn" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle Menu">
+              {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile menu overlay */}
+        <div className={`mobile-menu-overlay ${isMenuOpen ? 'active' : ''}`}>
+          <div className="mobile-menu-content">
+            <div className="mobile-nav-links">
+              <a href="#about" onClick={() => setIsMenuOpen(false)}><span>Vision</span></a>
+              <a href="#ingredients" onClick={() => setIsMenuOpen(false)}><span>Science</span></a>
+              <a href="#" className="nav-special-link" onClick={() => setIsMenuOpen(false)}><span>Collection</span></a>
+            </div>
+            <button className="nav-cta-circle mobile-only" onClick={() => {
+              setIsMenuOpen(false);
+              document.querySelector('.luxury-form')?.scrollIntoView({ behavior: 'smooth' });
+            }}>The Inner Circle</button>
+            
+            <div className="mobile-menu-footer">
+              <div className="mobile-socials">
+                <a href="#"><InstagramIcon size={24} /></a>
+                <a href="#"><TwitterIcon size={24} /></a>
+              </div>
+              <p>© {new Date().getFullYear()} A2P COSMETICS</p>
+            </div>
           </div>
         </div>
       </nav>
@@ -187,13 +227,17 @@ const UnderDevelopment = () => {
       <section className="story-section reveal" id="about" ref={aboutRef}>
         <div className="story-grid">
           <div className="story-text">
-            <span className="section-label">Our Vision</span>
-            <h2>Crafted for the <br /><i>Conscious Muse</i></h2>
-            <p>We believe beauty should be as kind as it is captivating. Every formula is meticulously tested.</p>
+            <span className="section-label">The A2P Philosophy</span>
+            <h2>Unlock Your <br /><i>Beauty Potential</i></h2>
+            <div className="story-paragraphs">
+              <p>Discover a new level of beauty with A2P Cosmetics, where cutting-edge science meets the wonders of nature. Our expert team of scientists and researchers has developed a unique approach that combines the latest advancements in biotechnology with carefully selected natural ingredients.</p>
+              <p>This fusion allows us to create innovative skincare, hair care, and body care solutions that are both effective and sustainable. Whether you're looking to hydrate, brighten, or combat signs of aging, our high-performing formulas are meticulously crafted to be gentle on your skin and hair, delivering transformative results for your unique needs.</p>
+              <p className="team-signature"><i>Transform your skin and hair with the power of science and nature today.</i><br /><strong>Team - A2P Cosmetics</strong></p>
+            </div>
           </div>
           <div className="story-stats">
-            <div className="stat-item"><span className="stat-num">98%</span><span className="stat-label">Organic</span></div>
-            <div className="stat-item"><span className="stat-num">0%</span><span className="stat-label">Cruelty</span></div>
+            <div className="stat-item"><span className="stat-num">Biotech</span><span className="stat-label">Innovation</span></div>
+            <div className="stat-item"><span className="stat-num">Pure</span><span className="stat-label">Botanicals</span></div>
           </div>
         </div>
       </section>
