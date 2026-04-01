@@ -495,6 +495,79 @@
   transform: rotate(15deg);
 }
 
+.ingredient-card:hover .ing-icon-luxury {
+  background: var(--primary);
+  color: white;
+  transform: rotate(15deg);
+}
+
+/* Collections Section */
+.collections-section { padding: 10rem 3rem; max-width: 1400px; margin: 0 auto; }
+.collections-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5rem; margin-top: 4rem; }
+.collection-card {
+  padding: 4rem 3rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(193, 146, 108, 0.15);
+  border-radius: 40px;
+  text-align: center;
+  transition: all 0.6s var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.collection-card:hover {
+  background: white;
+  transform: translateY(-15px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.collection-visual {
+  width: 90px;
+  height: 90px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--primary);
+  transition: 0.5s;
+  box-shadow: var(--shadow-sm);
+}
+
+.collection-card:hover .collection-visual {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.1);
+}
+
+.collection-info h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: var(--secondary);
+}
+
+.collection-info p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.collection-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 5px;
+  background: linear-gradient(to right, transparent, var(--primary), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s;
+}
+
+.collection-card:hover::after {
+  transform: translateX(100%);
+}
+
 .ingredient-card h3 { font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 1.2rem; }
 .ingredient-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.6; }
 
@@ -540,6 +613,8 @@
   .hero-visual-luxury { order: 2; width: 100%; max-width: 400px; margin: 0 auto; }
   
   .story-grid { grid-template-columns: 1fr; text-align: center; gap: 4rem; }
+  .collections-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .collection-card { padding: 3rem 2rem; }
   .ingredients-grid { grid-template-columns: repeat(2, 1fr); padding: 0 1rem; }
   .ingredient-card { padding: 3rem 1.5rem; }
   

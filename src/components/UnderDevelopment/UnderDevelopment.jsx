@@ -10,7 +10,10 @@ import {
   MessageCircle,
   LucideCheckCircle,
   Menu,
-  X
+  X,
+  ShieldCheck,
+  Waves,
+  Wind
 } from 'lucide-react';
 import './UnderDevelopment.css';
 
@@ -238,6 +241,37 @@ const UnderDevelopment = () => {
           <div className="story-stats">
             <div className="stat-item"><span className="stat-num">Biotech</span><span className="stat-label">Innovation</span></div>
             <div className="stat-item"><span className="stat-num">Pure</span><span className="stat-label">Botanicals</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="collections-section reveal">
+        <div className="section-header-luxury">
+          <span className="section-label">A2P Collections</span>
+          <h2>Scientific <i>Elegance</i></h2>
+          <p>Innovative solutions across the spectrum of beauty.</p>
+        </div>
+        <div className="collections-grid">
+          <div className="collection-card">
+            <div className="collection-visual"><ShieldCheck size={40} strokeWidth={1} /></div>
+            <div className="collection-info">
+              <h3>Precision Skincare</h3>
+              <p>Harnessing biotechnology to hydrate, brighten, and combat signs of aging with meticulously tested formulas.</p>
+            </div>
+          </div>
+          <div className="collection-card">
+            <div className="collection-visual"><Waves size={40} strokeWidth={1} /></div>
+            <div className="collection-info">
+              <h3>Advanced Hair Care</h3>
+              <p>Targeted solutions designed to promote hair growth and restore natural shine for every unique hair type.</p>
+            </div>
+          </div>
+          <div className="collection-card">
+            <div className="collection-visual"><Wind size={40} strokeWidth={1} /></div>
+            <div className="collection-info">
+              <h3>Holistic Body Care</h3>
+              <p>Experience the transformation with sustainable and high-performing solutions for total body rejuvenation.</p>
+            </div>
           </div>
         </div>
       </section>
