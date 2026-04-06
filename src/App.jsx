@@ -1,13 +1,29 @@
-import React from 'react'
-import UnderDevelopment from './components/UnderDevelopment/UnderDevelopment'
-import './App.css'
+import React from 'react';
+import Navbar from './components/Navbar/Navbar';
+import Hero from './components/Hero/Hero';
+import ValueProps from './components/ValueProps/ValueProps';
+import ProductGallery from './components/ProductGallery/ProductGallery';
+import Bestsellers from './components/Bestsellers/Bestsellers';
+import CTASection from './components/CTASection/CTASection';
+import AboutSection from './components/AboutSection/AboutSection';
+import Footer from './components/Footer/Footer';
+import './App.css';
 
-function App() {
+const App = () => {
   return (
-    <>
-      <UnderDevelopment />
-    </>
-  )
-}
+    <div className="app">
+      <Navbar />
+      <main>
+        <Hero />
+        <ValueProps />
+        <ProductGallery />
+        <CTASection />
+        <Bestsellers />
+        <AboutSection />
+      </main>
+      <Footer />
+    </div>
+  );
+};
 
-export default App
+export default App;

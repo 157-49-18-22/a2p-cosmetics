@@ -1,0 +1,108 @@
+.bestsellers {
+  padding: 10rem 1rem;
+  background-color: white;
+}
+
+.bestsellers .section-header {
+  text-align: center;
+  margin-bottom: 6rem;
+}
+
+.bestsellers .gradient-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.bestsellers .gradient-card {
+  background: #2a2a2a;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+.bestsellers .card-top {
+  height: 300px;
+}
+
+.bestsellers .img-container {
+  width: 140px;
+  height: 200px;
+}
+
+/* Floating Action Circle Icons Styling for Bestsellers */
+.bestsellers .product-actions-floating {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.4s ease;
+  z-index: 10;
+}
+
+.bestsellers .gradient-card:hover .product-actions-floating {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.bestsellers .action-btn-circle {
+  width: 36px;
+  height: 36px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.bestsellers .action-btn-circle:hover {
+  background-color: var(--text-dark);
+  color: white;
+  transform: scale(1.1);
+}
+
+.bestsellers .card-bottom {
+  padding: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+.bestsellers .info-side {
+  border-left: none;
+  padding-left: 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1.2rem;
+}
+
+.bestsellers .card-footer {
+  margin-top: 0.5rem;
+}
+
+.bestsellers .add-btn {
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+.bestsellers .gradient-card:nth-child(1) .add-btn { background: #3498db; }
+.bestsellers .gradient-card:nth-child(2) .add-btn { background: #e0245e; }
+.bestsellers .gradient-card:nth-child(3) .add-btn { background: #e67e22; }
+.bestsellers .gradient-card:nth-child(4) .add-btn { background: #3498db; }
+
+@media (max-width: 1440px) {
+  .bestsellers .gradient-grid { grid-template-columns: repeat(2, 1fr); max-width: 900px; margin: 0 auto; }
+}
+
+@media (max-width: 768px) {
+  .bestsellers .gradient-grid { grid-template-columns: 1fr; max-width: 450px; }
+}
