@@ -6,6 +6,7 @@ import ProductGallery from './components/ProductGallery/ProductGallery';
 import Bestsellers from './components/Bestsellers/Bestsellers';
 import CTASection from './components/CTASection/CTASection';
 import AboutSection from './components/AboutSection/AboutSection';
+import AdSection from './components/AdSection/AdSection';
 import Footer from './components/Footer/Footer';
 import './App.css';
 
@@ -19,6 +20,7 @@ const App = () => {
         <ProductGallery />
         <CTASection />
         <Bestsellers />
+        <AdSection />
         <AboutSection />
       </main>
       <Footer />

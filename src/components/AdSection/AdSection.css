@@ -1,0 +1,498 @@
+/* ============================================
+   AD SECTION — Premium Brand Film
+   ============================================ */
+
+.ad-section {
+  background: #080604;
+  padding: 6rem 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glowing BG Orbs */
+.ad-bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+  opacity: 0.18;
+}
+.ad-glow-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #c9a882, transparent);
+  top: -100px;
+  right: 0;
+  animation: floatGlow 8s ease-in-out infinite;
+}
+.ad-glow-2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #8d7560, transparent);
+  bottom: 80px;
+  left: -80px;
+  animation: floatGlow 10s ease-in-out infinite reverse;
+}
+
+@keyframes floatGlow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-30px) scale(1.08); }
+}
+
+/* ---- Header ---- */
+.ad-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-bottom: 5rem;
+}
+
+.ad-header-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 130, 0.5));
+}
+.ad-header:first-child .ad-header-line {
+  background: linear-gradient(90deg, rgba(201, 168, 130, 0.5), transparent);
+}
+
+.ad-label {
+  font-size: 0.68rem;
+  letter-spacing: 5px;
+  color: #c9a882;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-family: var(--primary-font);
+}
+
+/* ---- Two-Column Inner ---- */
+.ad-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+
+/* ==============================
+   PHONE FRAME AREA
+   ============================== */
+.ad-phone-area {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Decorative spinning ring behind the phone */
+.ad-deco-ring {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 1px dashed rgba(201, 168, 130, 0.18);
+  animation: spinSlow 30s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.ad-deco-ring::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9a882;
+  transform: translateX(-50%);
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Phone Frame */
+.ad-phone-frame {
+  position: relative;
+  z-index: 2;
+  width: 240px;
+  background: #111;
+  border-radius: 36px;
+  padding: 10px;
+  box-shadow:
+    0 0 0 2px rgba(201, 168, 130, 0.3),
+    0 0 0 6px rgba(201, 168, 130, 0.07),
+    0 40px 80px rgba(0, 0, 0, 0.7),
+    inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.ad-phone-notch {
+  width: 70px;
+  height: 18px;
+  background: #111;
+  border-radius: 0 0 14px 14px;
+  margin: 0 auto 6px;
+  position: relative;
+  z-index: 4;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+.ad-phone-notch::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  border: 1.5px solid #333;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.ad-phone-screen {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 9 / 17;
+}
+
+.ad-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Progress at bottom of screen */
+.ad-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  z-index: 5;
+}
+.ad-progress-fill-full {
+  height: 100%;
+  background: linear-gradient(90deg, #8d7560, #c9a882);
+  transition: width 0.2s linear;
+}
+
+/* Controls below phone screen */
+.ad-phone-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.7rem 0 0.2rem;
+}
+
+.ad-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(201, 168, 130, 0.3);
+  color: #c9a882;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.ad-ctrl-btn:hover {
+  background: rgba(201, 168, 130, 0.2);
+  border-color: #c9a882;
+  transform: scale(1.1);
+}
+
+/* ---- Floating Badges ---- */
+.ad-badge {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(20, 16, 12, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 168, 130, 0.2);
+  border-radius: 14px;
+  padding: 0.6rem 0.9rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  animation: badgeFloat 4s ease-in-out infinite;
+}
+.ad-badge-tl {
+  top: 20px;
+  left: -70px;
+  animation-delay: 0s;
+}
+.ad-badge-br {
+  bottom: 60px;
+  right: -75px;
+  animation-delay: 2s;
+}
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.badge-icon {
+  font-size: 1.2rem;
+}
+.badge-title {
+  font-size: 0.72rem;
+  color: #fff;
+  font-weight: 600;
+  font-family: var(--primary-font);
+  line-height: 1;
+}
+.badge-sub {
+  font-size: 0.6rem;
+  color: rgba(255,255,255,0.45);
+  font-family: var(--primary-font);
+  margin-top: 2px;
+  letter-spacing: 1px;
+}
+
+/* ==============================
+   CONTENT SIDE
+   ============================== */
+.ad-content-side {
+  flex: 1;
+  max-width: 420px;
+}
+
+.ad-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.68rem;
+  letter-spacing: 4px;
+  color: #8d7560;
+  text-transform: uppercase;
+  font-family: var(--primary-font);
+  font-weight: 500;
+  margin-bottom: 1.4rem;
+}
+.ad-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c9a882;
+  box-shadow: 0 0 8px #c9a882;
+  flex-shrink: 0;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 8px #c9a882; }
+  50% { box-shadow: 0 0 18px #c9a882, 0 0 6px #c9a882; }
+}
+
+.ad-headline {
+  font-family: var(--serif-font);
+  font-size: clamp(2.8rem, 4.5vw, 4rem);
+  color: #ffffff;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 1.4rem;
+  letter-spacing: -0.5px;
+}
+.ad-headline em {
+  font-style: italic;
+  background: linear-gradient(135deg, #c9a882, #e8cfa8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ad-description {
+  font-family: var(--primary-font);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.85;
+  margin-bottom: 2rem;
+}
+
+/* Feature Pills */
+.ad-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+}
+.ad-pill {
+  font-size: 0.68rem;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.7);
+  font-family: var(--primary-font);
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba(201, 168, 130, 0.2);
+  border-radius: 30px;
+  background: rgba(201, 168, 130, 0.05);
+  transition: all 0.3s ease;
+}
+.ad-pill:hover {
+  border-color: rgba(201, 168, 130, 0.5);
+  background: rgba(201, 168, 130, 0.1);
+  color: #c9a882;
+}
+
+/* CTA Button */
+.ad-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 2.2rem;
+  background: linear-gradient(135deg, rgba(201,168,130,0.15), rgba(141,117,96,0.08));
+  border: 1px solid rgba(201, 168, 130, 0.4);
+  color: #c9a882;
+  font-size: 0.75rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  font-family: var(--primary-font);
+  font-weight: 500;
+  transition: all 0.4s ease;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+.ad-cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,130,0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.ad-cta-btn:hover::before { opacity: 1; }
+.ad-cta-btn:hover {
+  border-color: #c9a882;
+  transform: translateX(6px);
+  box-shadow: 0 0 30px rgba(201, 168, 130, 0.12), -6px 0 20px rgba(201, 168, 130, 0.06);
+}
+
+/* Trust bar */
+.ad-trust {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.ad-trust-logo {
+  width: 44px;
+  height: auto;
+  opacity: 0.5;
+  filter: grayscale(1) brightness(2);
+}
+.ad-trust-text {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+  font-family: var(--primary-font);
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   STATS STRIP
+   ============================== */
+.ad-stats-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-top: 6rem;
+  background: rgba(255,255,255,0.02);
+  border-top: 1px solid rgba(201, 168, 130, 0.1);
+}
+
+.ad-stat {
+  flex: 1;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: background 0.3s ease;
+}
+.ad-stat:hover {
+  background: rgba(201, 168, 130, 0.04);
+}
+
+.stat-number {
+  font-family: var(--serif-font);
+  font-size: 2rem;
+  background: linear-gradient(135deg, #c9a882, #e8cfa8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 400;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.28);
+  font-family: var(--primary-font);
+}
+
+.ad-stat-div {
+  width: 1px;
+  height: 40px;
+  background: rgba(201, 168, 130, 0.12);
+  flex-shrink: 0;
+  align-self: center;
+}
+
+/* ==============================
+   RESPONSIVE
+   ============================== */
+@media (max-width: 1024px) {
+  .ad-inner { gap: 4rem; padding: 0 2.5rem; }
+  .ad-badge-tl { left: -50px; }
+  .ad-badge-br { right: -55px; }
+}
+
+@media (max-width: 768px) {
+  .ad-section { padding: 4rem 0 0; }
+
+  .ad-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 0 2rem;
+    gap: 4rem;
+  }
+
+  .ad-phone-area { width: 100%; justify-content: center; }
+  .ad-phone-frame { width: 200px; }
+
+  .ad-badge-tl { left: 5px; top: -15px; }
+  .ad-badge-br { right: 5px; bottom: 30px; }
+  .ad-deco-ring { width: 270px; height: 270px; }
+
+  .ad-content-side { max-width: 100%; }
+
+  .ad-eyebrow { justify-content: center; }
+  .ad-features { justify-content: center; }
+  .ad-trust { justify-content: center; }
+
+  .ad-stats-strip { gap: 0; margin-top: 3rem; }
+  .stat-number { font-size: 1.5rem; }
+
+  .ad-headline { font-size: 2.4rem; }
+}
+
+@media (max-width: 480px) {
+  .ad-badge { display: none; }
+  .ad-phone-frame { width: 75vw; max-width: 220px; }
+  .ad-stats-strip { flex-wrap: wrap; }
+  .ad-stat { flex: 0 0 50%; border-bottom: 1px solid rgba(201,168,130,0.08); }
+  .ad-stat-div { display: none; }
+}
